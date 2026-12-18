@@ -1,0 +1,4 @@
+demo/target-app/fixtures/
+node_modules/
+dashboard/data/
+.git/

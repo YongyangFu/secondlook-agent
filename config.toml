@@ -1,0 +1,27 @@
+# SecondLook agent configuration.
+# The model id and prices live here, not in code, so you can switch models without editing Python.
+
+# Which model provider to use: "mock" (free, scripted), "anthropic" or "deepseek".
+provider = "anthropic"
+
+[anthropic]
+model = "claude-haiku-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+effort = "medium"            # low | medium | high: how hard the model thinks per call
+max_tokens = 16000
+usd_per_m_input = 0.10       # Anthropic list price, cached 2026-11-03. Check before relying on it.
+usd_per_m_output = 0.50
+
+[deepseek]
+model = "deepseek-flash"     # verified 2026-12-18 via the free GET /models call
+api_key_env = "DEEPSEEK_API_KEY"
+base_url = "https://api.deepseek.com"
+max_tokens = 8000
+usd_per_m_input = 0.30       # peak-hour cache-miss price (worst case), per plan 2026-12-17
+usd_per_m_output = 1.20
+
+[caps]
+max_turns = 20               # model calls per run
+max_usd_per_run = 0.50       # stop a run when its estimated cost passes this
+max_usd_per_session = 5.00   # stop an eval when this invocation passes this
+total_budget_usd = 100.00    # Andrew's overall budget; checked against runs/ledger.jsonl before every paid run

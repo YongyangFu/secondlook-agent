@@ -1,0 +1,30 @@
+rules:
+  - id: secondlook.reflected-xss
+    mode: taint
+    message: User-controlled data is written into an HTML response without escaping (reflected XSS).
+    severity: ERROR
+    languages: [javascript]
+    metadata:
+      category: security
+      cwe: "CWE-79"
+      owasp: "A03:2021 Injection"
+      likelihood: HIGH
+      impact: HIGH
+    pattern-sources:
+      - pattern: req.query
+      - pattern: req.query.$X
+      - pattern: req.params.$X
+      - pattern: req.body
+      - pattern: parsed.query
+      - pattern: $U.searchParams.get($A)
+      - pattern: url.searchParams.get($A)
+    pattern-sinks:
+      - pattern: res.send($SINK)
+      - pattern: res.write($SINK)
+      - pattern: res.end($SINK)
+      - patterns:
+          - pattern: sendHtml($RES, $STATUS, $SINK)
+          - focus-metavariable: $SINK
+      - patterns:
+          - pattern: send($RES, $STATUS, $TYPE, $SINK)
+          - focus-metavariable: $SINK

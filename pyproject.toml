@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secondlook-agent"
+version = "0.1.0"
+description = "An LLM agent that fixes a web app until the SecondLook security gate passes, without weakening the gate."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=0.100",
+  "openai>=1.50",
+]
+
+[project.scripts]
+secondlook-agent = "secondlook_agent.__main__:main"
+
+[tool.setuptools]
+packages = ["secondlook_agent"]

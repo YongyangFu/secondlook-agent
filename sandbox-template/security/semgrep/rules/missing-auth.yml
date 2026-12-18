@@ -1,0 +1,32 @@
+rules:
+  - id: secondlook.missing-auth-sensitive-route
+    message: Sensitive route appears to lack authentication. Anonymous users should receive 401 or 403 before any data is returned.
+    severity: ERROR
+    languages: [javascript]
+    metadata:
+      category: security
+      cwe: "CWE-306"
+      owasp: "A01:2021 Broken Access Control"
+      likelihood: HIGH
+      impact: HIGH
+    pattern-either:
+      - pattern: app.get("/admin", (req, res) => { ... })
+      - pattern: app.post("/admin", (req, res) => { ... })
+      - patterns:
+          - pattern: |
+              if ($PATH === "/admin") {
+                ...
+                $SEND(...)
+              }
+          - pattern-not: |
+              if ($PATH === "/admin") {
+                ...
+                $RES.statusCode = 401
+                ...
+              }
+          - pattern-not: |
+              if ($PATH === "/admin") {
+                ...
+                $RES.statusCode = 403
+                ...
+              }
